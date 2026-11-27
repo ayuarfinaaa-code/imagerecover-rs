@@ -269,9 +269,74 @@ def halaman_tentang():
         f"dapat memperbaiki sampai {NSYM // 2} byte yang salah."
     )
 
+def terapkan_gaya():
+    st.markdown(
+        """
+        <style>
+        /* Animasi masuk halaman */
+        @keyframes munculNaik {
+            from {opacity: 0; transform: translateY(18px);}
+            to   {opacity: 1; transform: translateY(0);}
+        }
+        .block-container {animation: munculNaik 0.6s ease-out;}
 
-st.set_page_config(page_title="ImageRecover", page_icon="🛡️")
+        /* Bintik leopard di latar halaman */
+        .stApp {
+            background-image:
+                radial-gradient(circle at 15% 22%, transparent 0 10px, rgba(43,26,14,.13) 11px 16px, transparent 17px),
+                radial-gradient(circle at 15% 22%, rgba(43,26,14,.10) 0 4px, transparent 5px),
+                radial-gradient(circle at 68% 58%, transparent 0 12px, rgba(43,26,14,.12) 13px 19px, transparent 20px),
+                radial-gradient(circle at 68% 58%, rgba(43,26,14,.09) 0 5px, transparent 6px),
+                radial-gradient(circle at 40% 85%, transparent 0 8px, rgba(43,26,14,.12) 9px 13px, transparent 14px);
+            background-size: 260px 260px;
+        }
 
+        /* Judul gradasi emas-cokelat */
+        h1 {
+            background: linear-gradient(90deg, #8B4513, #D9A441);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Kotak angka (metric) */
+        div[data-testid="stMetric"] {
+            background: rgba(181, 101, 29, 0.15);
+            border: 2px solid #B5651D;
+            border-radius: 16px;
+            padding: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        div[data-testid="stMetric"]:hover {
+            transform: translateY(-4px) rotate(-0.5deg);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.35);
+        }
+
+        /* Tombol */
+        .stButton > button, .stDownloadButton > button {
+            border-radius: 12px;
+            border: 2px solid #2B1A0E;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .stButton > button:hover, .stDownloadButton > button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(139, 69, 19, 0.4);
+        }
+
+        /* Kotak unggah */
+        section[data-testid="stFileUploaderDropzone"] {
+            border: 2px dashed #8B4513;
+            border-radius: 14px;
+            transition: background 0.2s ease;
+        }
+        section[data-testid="stFileUploaderDropzone"]:hover {
+            background: rgba(217, 164, 65, 0.25);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+st.set_page_config(page_title="ImageRecover", page_icon="🐆")
+terapkan_gaya()
 menu = st.sidebar.radio("Menu", ["Beranda", "Lindungi", "Pulihkan", "Tentang"])
 
 if menu == "Beranda":
